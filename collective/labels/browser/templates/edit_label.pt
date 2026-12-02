@@ -1,50 +1,104 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"
-      xmlns:tal="http://xml.zope.org/namespaces/tal"
-      xmlns:metal="http://xml.zope.org/namespaces/metal"
+<html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      lang="en"
+      xml:lang="en"
+      tal:omit-tag="python: True"
       i18n:domain="collective.labels"
-      tal:omit-tag="python: True">
+>
 
 
-  <div class="editLabel" tal:define="label view/get_label">
+  <div class="editLabel"
+       tal:define="
+         label view/get_label;
+       "
+  >
 
     <h2 i18n:translate="edit_label_heading">
-      Edit label &laquo;<span i18n:name="label" tal:content="label/title"/>&raquo;
+      Edit label &laquo;<span tal:content="label/title"
+            i18n:name="label"
+      ></span>&raquo;
     </h2>
 
-    <form class="editLabelForm" method="POST"
-          tal:attributes="action string:${here/absolute_url}/labels-jar/update">
-      <input type="hidden" name="_authenticator"
-             tal:define="auth context/@@authenticator"
-             tal:attributes="value auth/token" />
-      <label id="label-title" i18n:translate="label_label_title">
+    <form class="editLabelForm"
+          method="POST"
+          tal:attributes="
+            action string:${here/absolute_url}/labels-jar/update;
+          "
+    >
+      <input name="_authenticator"
+             type="hidden"
+             tal:define="
+               auth context/@@authenticator;
+             "
+             tal:attributes="
+               value auth/token;
+             "
+      />
+      <label id="label-title"
+             i18n:translate="label_label_title"
+      >
         Label Title
       </label>
-      <input type="text" name="title" tal:attributes="value label/title" />
-      <input type="checkbox" name="by_user" id="by_user_id" tal:attributes="checked python:label.get('by_user', '') or None"/>
-      <label for="by_user_id" i18n:translate="by_user_checkbox">Registered by user</label>
+      <input name="title"
+             type="text"
+             tal:attributes="
+               value label/title;
+             "
+      />
+      <input id="by_user_id"
+             name="by_user"
+             type="checkbox"
+             tal:attributes="
+               checked python:label.get('by_user', '') or None;
+             "
+      />
+      <label for="by_user_id"
+             i18n:translate="by_user_checkbox"
+      >Registered by user</label>
 
       <div class="colorChooser clearfix">
         <tal:colors repeat="color view/colors">
           <div class="colorSet clearfix">
-            <div tal:attributes="class python: 'colorBox selected' if color['normal'] == label.get('color') else 'colorBox';
-                                 data-color color/normal">
-              <div tal:attributes="class string:labelColor labelcolor-${color/normal}">
+            <div tal:attributes="
+                   class python: 'colorBox selected' if color['normal'] == label.get('color') else 'colorBox';
+                   data-color color/normal;
+                 ">
+              <div tal:attributes="
+                     class string:labelColor labelcolor-${color/normal};
+                   ">
                 &nbsp;
               </div>
             </div>
           </div>
         </tal:colors>
       </div>
-      <input type="hidden" name="color" tal:attributes="value label/color" />
+      <input name="color"
+             type="hidden"
+             tal:attributes="
+               value label/color;
+             "
+      />
 
-      <input type="hidden" name="label_id" tal:attributes="value label/label_id" />
-      <input type="submit" value="Update" class="standalone"
+      <input name="label_id"
+             type="hidden"
+             tal:attributes="
+               value label/label_id;
+             "
+      />
+      <input class="standalone"
              name="form.submit"
-             i18n:attributes="value button_update_label" />
-      <input type="submit" value="Delete label" class="destructive"
+             type="submit"
+             value="Update"
+             i18n:attributes="value button_update_label"
+      />
+      <input class="destructive"
              name="form.delete"
-             i18n:attributes="value button_delete_label" />
+             type="submit"
+             value="Delete label"
+             i18n:attributes="value button_delete_label"
+      />
     </form>
 
   </div>

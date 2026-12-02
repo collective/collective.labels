@@ -8,7 +8,7 @@ A Plone addon for labels.
 
 Containers, Folders for example, can be marked as label container.
 For each label container a set of labels with colors can be defined.
-Items whithin this container which support labelling can then be labelled
+Items within this container which support labelling can then be labelled
 with one or more labels.
 
 Fork of ftw.labels that was unmaintained see https://github.com/4teamwork/ftw.labels/issues/67

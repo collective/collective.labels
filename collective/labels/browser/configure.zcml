@@ -2,35 +2,36 @@
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser"
     xmlns:i18n="http://namespaces.zope.org/i18n"
-    i18n_domain="collective.labels">
+    i18n_domain="collective.labels"
+    >
 
-    <browser:page
-        for="*"
-        name="labels-jar"
-        class=".labelsjar.LabelsJar"
-        permission="collective.labels.ManageLabelsJar"
-        allowed_attributes="create update remove edit_label"
-        />
+  <browser:page
+      name="labels-jar"
+      for="*"
+      class=".labelsjar.LabelsJar"
+      allowed_attributes="create update remove edit_label"
+      permission="collective.labels.ManageLabelsJar"
+      />
 
-    <browser:page
-        for="collective.labels.interfaces.ILabelSupport"
-        name="labeling"
-        class=".labeling.Labeling"
-        permission="collective.labels.ChangeLabels"
-        allowed_attributes="update"
-        />
+  <browser:page
+      name="labeling"
+      for="collective.labels.interfaces.ILabelSupport"
+      class=".labeling.Labeling"
+      allowed_attributes="update"
+      permission="collective.labels.ChangeLabels"
+      />
 
-    <browser:page
-        for="collective.labels.interfaces.ILabelSupport"
-        name="pers-labeling"
-        class=".labeling.Labeling"
-        permission="collective.labels.ChangePersonalLabels"
-        allowed_attributes="pers_update"
-        />
+  <browser:page
+      name="pers-labeling"
+      for="collective.labels.interfaces.ILabelSupport"
+      class=".labeling.Labeling"
+      allowed_attributes="pers_update"
+      permission="collective.labels.ChangePersonalLabels"
+      />
 
-    <browser:resourceDirectory
-        name="collective.labels"
-        directory="resources"
-        />
+  <browser:resourceDirectory
+      name="collective.labels"
+      directory="resources"
+      />
 
 </configure>

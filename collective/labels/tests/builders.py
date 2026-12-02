@@ -8,7 +8,6 @@ from zope.interface import alsoProvides
 import plone.api
 import transaction
 
-
 _registry = {}
 
 
@@ -68,7 +67,7 @@ class BaseBuilder:
 
 class LabelRootBuilder(BaseBuilder):
 
-    portal_type = 'Folder'
+    portal_type = "Folder"
     _extra_interfaces = (ILabelRoot,)
 
     def __init__(self):
@@ -85,21 +84,21 @@ class LabelRootBuilder(BaseBuilder):
             jar.add(title, color, by_user)
 
 
-_registry['label root'] = LabelRootBuilder
+_registry["label root"] = LabelRootBuilder
 
 
 class LabelDisplayBuilder(BaseBuilder):
 
-    portal_type = 'Folder'
+    portal_type = "Folder"
     _extra_interfaces = (ILabelJarChild,)
 
 
-_registry['label display'] = LabelDisplayBuilder
+_registry["label display"] = LabelDisplayBuilder
 
 
 class LabelledPageBuilder(BaseBuilder):
 
-    portal_type = 'Document'
+    portal_type = "Document"
     _extra_interfaces = (ILabelSupport,)
 
     def __init__(self):
@@ -120,15 +119,15 @@ class LabelledPageBuilder(BaseBuilder):
         ILabeling(obj).pers_update(self._personal_label_ids, True)
 
 
-_registry['labelled page'] = LabelledPageBuilder
+_registry["labelled page"] = LabelledPageBuilder
 
 
 class FolderBuilder(BaseBuilder):
 
-    portal_type = 'Folder'
+    portal_type = "Folder"
 
 
-_registry['folder'] = FolderBuilder
+_registry["folder"] = FolderBuilder
 
 
 _user_counter = 0
@@ -138,7 +137,7 @@ class UserBuilder:
 
     def __init__(self):
         self._roles = []
-        self._password = 'secret123'
+        self._password = "secret123"
 
     def with_roles(self, *roles):
         self._roles.extend(roles)
@@ -150,8 +149,8 @@ class UserBuilder:
     def create(self):
         global _user_counter
         _user_counter += 1
-        username = f'test_user_{_user_counter}'
-        email = f'{username}@example.com'
+        username = f"test_user_{_user_counter}"
+        email = f"{username}@example.com"
         user = plone.api.user.create(
             email=email,
             username=username,
@@ -163,4 +162,4 @@ class UserBuilder:
         return user
 
 
-_registry['user'] = UserBuilder
+_registry["user"] = UserBuilder

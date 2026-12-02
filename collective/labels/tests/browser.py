@@ -1,8 +1,8 @@
 from functools import wraps
-from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
 from plone.app.testing import TEST_USER_PASSWORD
 from plone.testing import z2
+
 import base64
 import lxml.html
 import re
@@ -11,18 +11,17 @@ import transaction
 import urllib.error
 import urllib.parse
 
-
 _local = threading.local()
 
 
 def get_current_browser():
-    return getattr(_local, 'browser', None)
+    return getattr(_local, "browser", None)
 
 
 def browsing(func):
     @wraps(func)
     def wrapper(self, *args, **kwargs):
-        app = self.layer['app']
+        app = self.layer["app"]
         transaction.commit()
         browser = Browser(app)
         _local.browser = browser
@@ -30,6 +29,7 @@ def browsing(func):
             return func(self, browser, *args, **kwargs)
         finally:
             _local.browser = None
+
     return wrapper
 
 
@@ -86,11 +86,11 @@ class Node:
 
     @property
     def inputs(self):
-        return [Node(el) for el in self._el.cssselect('input')]
+        return [Node(el) for el in self._el.cssselect("input")]
 
     @property
     def label(self):
-        el_id = self._el.attrib.get('id')
+        el_id = self._el.attrib.get("id")
         if not el_id:
             return None
         root = self._el.getroottree().getroot()
@@ -135,8 +135,12 @@ class FormWrapper:
         self._browser_wrapper = browser_wrapper
 
     def fill(self, fields):
-        return FormFiller(self._browser, fields, form=self._form,
-                          browser_wrapper=self._browser_wrapper)
+        return FormFiller(
+            self._browser,
+            fields,
+            form=self._form,
+            browser_wrapper=self._browser_wrapper,
+        )
 
     def submit(self):
         self._form.submit()
@@ -155,8 +159,8 @@ class FormCollection:
         return FormWrapper(self._browser, form, self._browser_wrapper)
 
     def get(self, key):
-        if isinstance(key, str) and key.startswith('form-'):
-            index = int(key.split('-', 1)[1])
+        if isinstance(key, str) and key.startswith("form-"):
+            index = int(key.split("-", 1)[1])
             form = self._browser.getForm(index=index)
         else:
             form = self._browser.getForm(id=key)
@@ -174,37 +178,44 @@ class _ExpectHTTPError:
     def __exit__(self, exc_type, exc_val, exc_tb):
         if exc_type is None:
             raise AssertionError(
-                f'Expected HTTP error {self._codes} but no exception was raised')
+                f"Expected HTTP error {self._codes} but no exception was raised"
+            )
         if exc_type is urllib.error.HTTPError:
             if exc_val.code in self._codes:
                 return True
             raise AssertionError(
-                f'Expected HTTP error {self._codes}, got {exc_val.code}')
+                f"Expected HTTP error {self._codes}, got {exc_val.code}"
+            )
         try:
             from webtest.app import AppError
+
             if issubclass(exc_type, AppError):
-                match = re.search(r'\b(\d{3})\b', str(exc_val))
+                match = re.search(r"\b(\d{3})\b", str(exc_val))
                 code = int(match.group(1)) if match else 0
                 if code in self._codes:
                     return True
                 raise AssertionError(
-                    f'Expected HTTP error {self._codes}, got {code}: {exc_val}')
+                    f"Expected HTTP error {self._codes}, got {code}: {exc_val}"
+                )
         except ImportError:
             pass
         try:
             from ZODB.POSException import ConnectionStateError
+
             if issubclass(exc_type, ConnectionStateError):
                 return True
         except ImportError:
             pass
         try:
             from zExceptions import HTTPException
+
             if issubclass(exc_type, HTTPException):
-                code = getattr(exc_val, 'status', None)
+                code = getattr(exc_val, "status", None)
                 if code is not None and int(code) in self._codes:
                     return True
                 raise AssertionError(
-                    f'Expected HTTP error {self._codes}, got {code}: {exc_val}')
+                    f"Expected HTTP error {self._codes}, got {code}: {exc_val}"
+                )
         except ImportError:
             pass
         return False
@@ -226,12 +237,11 @@ class Browser:
             self._auth_username = TEST_USER_NAME
         else:
             username = user.getId()
-            password = 'secret123'
+            password = "secret123"
             # For plone.api-created users, getUserName() == getId()
             self._auth_username = username
-        credentials = base64.b64encode(
-            f'{username}:{password}'.encode()).decode()
-        self._zope_browser.addHeader('Authorization', f'Basic {credentials}')
+        credentials = base64.b64encode(f"{username}:{password}".encode()).decode()
+        self._zope_browser.addHeader("Authorization", f"Basic {credentials}")
         return self
 
     def _get_authenticator_token(self):
@@ -239,17 +249,18 @@ class Browser:
             return None
         try:
             from hashlib import sha1 as sha
-            from plone.protect.authenticator import _getKeyring
             from plone.keyring.interfaces import IKeyManager
+            from plone.protect.authenticator import _getKeyring
             from zope.component import getUtility
+
             import hmac as _hmac
 
             manager = getUtility(IKeyManager)
             ring = _getKeyring(self._auth_username, manager=manager)
             secret = ring.random()
             return _hmac.new(
-                secret.encode('utf-8'),
-                self._auth_username.encode('utf-8'),
+                secret.encode("utf-8"),
+                self._auth_username.encode("utf-8"),
                 sha,
             ).hexdigest()
         except Exception:
@@ -261,13 +272,13 @@ class Browser:
         else:
             url = obj_or_url.absolute_url()
         if view:
-            url = f'{url}/{view}'
+            url = f"{url}/{view}"
         if data is not None:
             post_data = dict(data)
-            if '_authenticator' not in post_data:
+            if "_authenticator" not in post_data:
                 token = self._get_authenticator_token()
                 if token:
-                    post_data['_authenticator'] = token
+                    post_data["_authenticator"] = token
             encoded = urllib.parse.urlencode(post_data, doseq=True)
             self._zope_browser.post(url, encoded)
         else:
@@ -278,8 +289,8 @@ class Browser:
     def visit(self, obj=None):
         if obj is None:
             self._zope_browser.open(
-                self._zope_browser.getLink('').url
-                if False else 'http://nohost/plone')
+                self._zope_browser.getLink("").url if False else "http://nohost/plone"
+            )
         else:
             self._zope_browser.open(obj.absolute_url())
         self._parse_response()
@@ -288,7 +299,7 @@ class Browser:
     def _parse_response(self):
         contents = self._zope_browser.contents
         if isinstance(contents, bytes):
-            contents = contents.decode('utf-8', errors='replace')
+            contents = contents.decode("utf-8", errors="replace")
         self._tree = lxml.html.fromstring(contents)
 
     def css(self, selector):
@@ -319,7 +330,7 @@ class Browser:
             pass
         if self._tree is not None:
             for el in self._tree.iter():
-                content = (el.text or '').strip()
+                content = (el.text or "").strip()
                 if content == text:
                     return Node(el)
         return None
@@ -354,11 +365,12 @@ def assert_message(text):
     browser = get_current_browser()
     contents = browser._zope_browser.contents
     if isinstance(contents, bytes):
-        contents = contents.decode('utf-8', errors='replace')
+        contents = contents.decode("utf-8", errors="replace")
     tree = lxml.html.fromstring(contents)
     messages = [
         el.text_content().strip()
-        for el in tree.cssselect('dl.portalMessage dd, .portalMessage dd, .alert')
+        for el in tree.cssselect("dl.portalMessage dd, .portalMessage dd, .alert")
     ]
-    assert any(text in m for m in messages), (
-        f'Status message {text!r} not found. Found: {messages}')
+    assert any(
+        text in m for m in messages
+    ), f"Status message {text!r} not found. Found: {messages}"

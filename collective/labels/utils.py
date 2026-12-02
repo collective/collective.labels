@@ -6,11 +6,11 @@ def make_sortable(text):
     it and removing diacritics.
     """
     text = text.lower()
-    normalized = unicodedata.normalize('NFKD', text)
-    text = ''.join([c for c in normalized if not unicodedata.combining(c)])
+    normalized = unicodedata.normalize("NFKD", text)
+    text = "".join([c for c in normalized if not unicodedata.combining(c)])
     return text
 
 
 def title_by_user(title, by_label):
-    """ Format title with by_label information """
-    return "%s%s" % (title, by_label and ' (*)' or '')
+    """Format title with by_label information"""
+    return "{}{}".format(title, by_label and " (*)" or "")

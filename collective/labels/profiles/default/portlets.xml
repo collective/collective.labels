@@ -1,17 +1,16 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <portlets>
-    <portlet
-        addview="collective.labels.labeljar"
-        title="collective.labels: jar portlet"
-        description=""
-        />
-    <!-- assign collective.labels.labeljar-->
-    <assignment
-        name="collective-labels-labeljar"
-        category="context"
-        key="/"
-        manager="plone.leftcolumn"
-        type="collective.labels.labeljar">
+  <portlet addview="collective.labels.labeljar"
+           description=""
+           title="collective.labels: jar portlet"
+  />
+  <!-- assign collective.labels.labeljar-->
+  <assignment category="context"
+              key="/"
+              manager="plone.leftcolumn"
+              name="collective-labels-labeljar"
+              type="collective.labels.labeljar"
+  >
     </assignment>
 
 </portlets>

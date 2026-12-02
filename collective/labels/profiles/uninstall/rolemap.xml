@@ -1,15 +1,21 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rolemap>
-    <permissions>
+  <permissions>
 
-        <permission name="collective.labels: Manage Labels Jar" acquire="True">
+    <permission acquire="True"
+                name="collective.labels: Manage Labels Jar"
+    >
         </permission>
 
-        <permission name="collective.labels: Change Labels" acquire="True">
+    <permission acquire="True"
+                name="collective.labels: Change Labels"
+    >
         </permission>
 
-        <permission name="collective.labels: Change Personal Labels" acquire="True">
+    <permission acquire="True"
+                name="collective.labels: Change Personal Labels"
+    >
         </permission>
 
-    </permissions>
+  </permissions>
 </rolemap>

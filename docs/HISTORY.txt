@@ -19,6 +19,9 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [laulaz]
+
 - Applied lib2to3 on code
   [sgeulette]
 
@@ -85,7 +88,7 @@ Changelog
 ------------------
 
 - Add statusmessage instead of raising an error if the user
-  does not choose a title for a new lable.
+  does not choose a title for a new label.
   [elioschmutz]
 
 - Fix portelt structure.
