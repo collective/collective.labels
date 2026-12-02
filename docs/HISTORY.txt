@@ -19,6 +19,10 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Fix the install/uninstall import step on Python 3: ``readDataFile`` returns bytes, so the
+  ``labels`` catalog index was never added nor removed. The test layer no longer hides this.
+  [laulaz]
+
 - Do not write annotations when reading labels or the jar: a GET that modified the
   database was redirected by plone.protect to ``@@confirm-action`` on Plone 6.
   [laulaz]

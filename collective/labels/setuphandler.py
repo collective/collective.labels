@@ -11,6 +11,8 @@ def import_various(context):
     if action is None:
         return
 
+    if isinstance(action, bytes):
+        action = action.decode("utf-8")
     action = action.strip()
     site = context.getSite()
 
