@@ -1,3 +1,6 @@
+.. image:: https://github.com/collective/collective.labels/actions/workflows/meta.yml/badge.svg?branch=plone6
+    :target: https://github.com/collective/collective.labels/actions/workflows/meta.yml
+
 collective.labels
 =================
 
@@ -5,7 +8,7 @@ A Plone addon for labels.
 
 Containers, Folders for example, can be marked as label container.
 For each label container a set of labels with colors can be defined.
-Items whithin this container which support labelling can then be labelled
+Items within this container which support labelling can then be labelled
 with one or more labels.
 
 Fork of ftw.labels that was unmaintained see https://github.com/4teamwork/ftw.labels/issues/67
@@ -39,6 +42,18 @@ Installation
 - Install the generic setup profile of ``collective.labels``.
 
 
+Development
+-----------
+
+The buildout follows the layout of https://github.com/IMIO/scripts-buildout (Plone 6.2 only)::
+
+    make setup plone=6.2 python=3.13
+    make buildout
+    make test
+
+``tox`` (plone.meta) is also configured: ``tox -e py313-plone62``.
+
+
 Usage / Integration
 -------------------
 
@@ -46,7 +61,7 @@ Add the ``ILabelJar`` marker interface to any container class you want:
 
 .. code:: xml
 
-    <class class="Products.ATContentTypes.content.folder.ATFolder">
+    <class class="plone.app.contenttypes.content.Folder">
         <implements interface="collective.labels.interfaces.ILabelRoot" />
     </class>
 
@@ -59,7 +74,7 @@ set labels on:
 
 .. code:: xml
 
-    <class class="plone.app.blob.content.ATBlob">
+    <class class="plone.app.contenttypes.content.File">
         <implements interface="collective.labels.interfaces.ILabelSupport" />
     </class>
 
@@ -72,7 +87,7 @@ display the labels stored in a parents ``ILabelJar``
 
 .. code:: xml
 
-    <class class="Products.ATContentTypes.content.folder.ATFolder">
+    <class class="plone.app.contenttypes.content.Folder">
         <implements interface="collective.labels.interfaces.ILabelJarChild" />
     </class>
 

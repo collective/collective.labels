@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rolemap>
+  <permissions>
+
+    <permission acquire="False"
+                name="collective.labels: Manage Labels Jar"
+    >
+      <role name="Manager" />
+      <role name="Editor" />
+      <role name="Owner" />
+    </permission>
+
+    <permission acquire="False"
+                name="collective.labels: Change Labels"
+    >
+      <role name="Manager" />
+      <role name="Editor" />
+      <role name="Owner" />
+    </permission>
+
+    <permission acquire="False"
+                name="collective.labels: Change Personal Labels"
+    >
+      <role name="Manager" />
+      <role name="Editor" />
+      <role name="Owner" />
+    </permission>
+
+  </permissions>
+</rolemap>

@@ -2,8 +2,53 @@ Changelog
 =========
 
 
-3.0.0a2 (unreleased)
---------------------
+3.0.0 (unreleased)
+------------------
+
+- Migrate to Plone 6.2 (Python >= 3.11), Plone 4 and Plone 5 are no longer supported.
+  Based on the work started by @chris-adam on ``plone6``.
+  [chris-adam, laulaz]
+
+- Add a ``collective.labels.base`` resource bundle and remove the Plone 4 JS/CSS registries
+  and the bundled select2 resources.
+  [chris-adam, laulaz]
+
+- Added CSRF ``_authenticator`` token to the label forms.
+  [chris-adam]
+
+- Switched to PEP 420 native namespace packages.
+  [laulaz]
+
+- Tests: expected-error requests now use Zope error handling (``insufficient-privileges``
+  redirect) instead of letting the exception escape, which logged a ``ConnectionStateError``
+  ("Shouldn't load state ... when the connection is closed"); dropped the root log handler
+  of the test layer.
+  [laulaz]
+
+- Moved the package to a ``src/`` layout and added the scripts-buildout configuration
+  (``Makefile``, ``base.cfg``, ``checkouts.cfg``, ``test-6.2.cfg``, ``requirements-6.2.txt``).
+  [laulaz]
+
+- Plone 6.2 cleanups from the migration scan: ``plone.base.interfaces.IBundleRegistry``,
+  ``plone.testing.zope`` in the tests, ``safe_text`` in the setup handler; the uninstall test
+  now checks the portlet removal and reinstall.
+  [laulaz]
+
+- Fix the colour chooser of the edit label modal: its boxes are injected after page load and
+  the modal stops click propagation, so the colour could not be changed. Use a capture-phase
+  listener.
+  [laulaz]
+
+- Fix the install/uninstall import step on Python 3: ``readDataFile`` returns bytes, so the
+  ``labels`` catalog index was never added nor removed. The test layer no longer hides this.
+  [laulaz]
+
+- Do not write annotations when reading labels or the jar: a GET that modified the
+  database was redirected by plone.protect to ``@@confirm-action`` on Plone 6.
+  [laulaz]
+
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [laulaz]
 
 - Applied lib2to3 on code
   [sgeulette]
@@ -71,7 +116,7 @@ Changelog
 ------------------
 
 - Add statusmessage instead of raising an error if the user
-  does not choose a title for a new lable.
+  does not choose a title for a new label.
   [elioschmutz]
 
 - Fix portelt structure.
