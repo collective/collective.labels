@@ -1,23 +1,23 @@
 from Products.CMFCore.utils import getToolByName
+
 import logging
 
-
-LOGGER = logging.getLogger('collective.labels')
-INDEXES = [('labels', 'KeywordIndex')]
+LOGGER = logging.getLogger("collective.labels")
+INDEXES = [("labels", "KeywordIndex")]
 
 
 def import_various(context):
-    action = context.readDataFile('collective.labels.setuphandlers.txt')
+    action = context.readDataFile("collective.labels.setuphandlers.txt")
     if action is None:
         return
 
     action = action.strip()
     site = context.getSite()
 
-    if action == 'install':
+    if action == "install":
         add_catalog_indexes(site)
 
-    elif action == 'uninstall':
+    elif action == "uninstall":
         remove_catalog_indexes(site)
 
 
@@ -32,7 +32,7 @@ def add_catalog_indexes(context):
     'context' will be portal_setup and 'logger' will be None.
     """
 
-    catalog = getToolByName(context, 'portal_catalog')
+    catalog = getToolByName(context, "portal_catalog")
     indexes = catalog.indexes()
     # Specify the indexes you want, with ('index_name', 'index_type')
     indexables = []
@@ -42,12 +42,12 @@ def add_catalog_indexes(context):
             indexables.append(name)
             LOGGER.info("Added %s for field %s.", meta_type, name)
     if len(indexables) > 0:
-        LOGGER.info("Indexing new indexes %s.", ', '.join(indexables))
+        LOGGER.info("Indexing new indexes %s.", ", ".join(indexables))
         catalog.manage_reindexIndex(ids=indexables)
 
 
 def remove_catalog_indexes(context):
-    catalog = getToolByName(context, 'portal_catalog')
+    catalog = getToolByName(context, "portal_catalog")
     indexes = catalog.indexes()
 
     for name, meta_type in INDEXES:

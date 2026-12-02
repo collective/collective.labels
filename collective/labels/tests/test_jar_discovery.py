@@ -30,6 +30,7 @@ class TestJarDiscovery(MockTestCase):
             ILabelJar(document)
 
         self.assertEqual(
-            'Could not find ILabelJar on any parents.'
-            ' No parent seems to provide ILabelRoot.',
-            str(cm.exception))
+            "Could not find ILabelJar on any parents."
+            " No parent seems to provide ILabelRoot.",
+            str(cm.exception),
+        )

@@ -10,7 +10,6 @@ import collective.labels.tests.builders  # noqa: registers builders at import ti
 import logging
 import sys
 
-
 handler = logging.StreamHandler(stream=sys.stderr)
 logging.root.addHandler(handler)
 
@@ -18,13 +17,14 @@ logging.root.addHandler(handler)
 class AdaptersZCMLLayer:
     """A layer which only loads the adapters.zcml."""
 
-    __name__ = 'AdaptersZCMLLayer'
+    __name__ = "AdaptersZCMLLayer"
     __bases__ = ()
 
     def setUp(self):
         pushGlobalRegistry()
         import collective.labels
-        xmlconfig.file('adapters.zcml', collective.labels)
+
+        xmlconfig.file("adapters.zcml", collective.labels)
 
     def tearDown(self):
         popGlobalRegistry()
@@ -45,17 +45,19 @@ class LabelsLayer(PloneSandboxLayer):
 
     def setUpZope(self, app, configurationContext):
         import collective.labels
-        xmlconfig.file('configure.zcml',
-                       collective.labels,
-                       context=configurationContext)
+
+        xmlconfig.file(
+            "configure.zcml", collective.labels, context=configurationContext
+        )
 
     def setUpPloneSite(self, portal):
-        applyProfile(portal, 'collective.labels:default')
+        applyProfile(portal, "collective.labels:default")
         from collective.labels.setuphandler import add_catalog_indexes
+
         add_catalog_indexes(portal)
 
 
 LABELS_FIXTURE = LabelsLayer()
 LABELS_FUNCTIONAL_TESTING = FunctionalTesting(
-    bases=(LABELS_FIXTURE,),
-    name='collective.labels:functional')
+    bases=(LABELS_FIXTURE,), name="collective.labels:functional"
+)

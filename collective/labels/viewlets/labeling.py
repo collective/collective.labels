@@ -1,24 +1,24 @@
-from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
-from plone.app.layout.viewlets.common import ViewletBase
 from collective.labels.interfaces import ILabeling
 from collective.labels.interfaces import ILabelSupport
 from collective.labels.utils import title_by_user
+from plone.app.layout.viewlets.common import ViewletBase
 from Products.CMFCore.utils import getToolByName
+from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 
 
 class LabelingViewlet(ViewletBase):
 
-    index = ViewPageTemplateFile('labeling.pt')
+    index = ViewPageTemplateFile("labeling.pt")
 
     def __init__(self, context, request, view, manager=None):
-        super(LabelingViewlet, self).__init__(context, request, view, manager=None)
-        self.mtool = getToolByName(self.context, 'portal_membership')
+        super().__init__(context, request, view, manager=None)
+        self.mtool = getToolByName(self.context, "portal_membership")
 
     @property
     def available(self):
         if not self.available_labels:
             return False
-        if 'portal_factory' in self.context.absolute_url():
+        if "portal_factory" in self.context.absolute_url():
             return False
         if not ILabelSupport.providedBy(self.context):
             return False
@@ -36,11 +36,15 @@ class LabelingViewlet(ViewletBase):
 
     @property
     def can_edit(self):
-        return self.mtool.checkPermission('collective.labels: Change Labels', self.context)
+        return self.mtool.checkPermission(
+            "collective.labels: Change Labels", self.context
+        )
 
     @property
     def can_personal_edit(self):
-        return self.mtool.checkPermission('collective.labels: Change Personal Labels', self.context)
+        return self.mtool.checkPermission(
+            "collective.labels: Change Personal Labels", self.context
+        )
 
     def label_title(self, title, by_user):
         return title_by_user(title, by_user)

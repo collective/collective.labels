@@ -13,12 +13,11 @@ from zope.component import getUtility
 from zope.interface import implementer
 from zope.interface import Interface
 
-
-ANNOTATION_KEY = 'collective.labels:jar'
+ANNOTATION_KEY = "collective.labels:jar"
 
 
 @implementer(ILabelJar)
-class LabelJar(object):
+class LabelJar:
     adapts(ILabelRoot)
 
     def __init__(self, context):
@@ -27,12 +26,7 @@ class LabelJar(object):
     def add(self, title, color, by_user):
         label_id = self._make_id(title)
         self.storage[label_id] = PersistentMapping(
-            dict(
-                label_id=label_id,
-                title=title,
-                color=color,
-                by_user=by_user
-            )
+            dict(label_id=label_id, title=title, color=color, by_user=by_user)
         )
         return label_id
 
@@ -44,24 +38,18 @@ class LabelJar(object):
         return True
 
     def update(self, label_id, title, color, by_user):
-        self.storage[label_id].update(
-            dict(
-                title=title,
-                color=color,
-                by_user=by_user
-            )
-        )
+        self.storage[label_id].update(dict(title=title, color=color, by_user=by_user))
 
     def get(self, label_id):
         return dict(self.storage[label_id])
 
     def list(self):
         labels = list(map(dict, list(self.storage.values())))
-        return sorted(labels, key=lambda cls: make_sortable(cls['title']))
+        return sorted(labels, key=lambda cls: make_sortable(cls["title"]))
 
     @property
     def storage(self):
-        if getattr(self, '_storage', None) is None:
+        if getattr(self, "_storage", None) is None:
             annotation = IAnnotations(self.context)
             if ANNOTATION_KEY not in annotation:
                 annotation[ANNOTATION_KEY] = PersistentMapping()
@@ -75,7 +63,7 @@ class LabelJar(object):
         counter = 0
         while label_id in self.storage:
             counter += 1
-            label_id = '{0}-{1}'.format(base_id, counter)
+            label_id = f"{base_id}-{counter}"
 
         return label_id
 
@@ -97,5 +85,7 @@ def jar_discovery_app_reached(context):
     """Exits the ILabelJar discovery loop when the Zope app is reached.
     See the jar_discovery docstring for more details.
     """
-    raise LookupError('Could not find ILabelJar on any parents.'
-                      ' No parent seems to provide ILabelRoot.')
+    raise LookupError(
+        "Could not find ILabelJar on any parents."
+        " No parent seems to provide ILabelRoot."
+    )

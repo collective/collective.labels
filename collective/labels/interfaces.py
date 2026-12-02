@@ -26,8 +26,7 @@ class ILabelJar(Interface):
     """
 
     def __init__(context):
-        """Adapts a label root.
-        """
+        """Adapts a label root."""
 
     def add(title, color, by_user):
         """Adds a new label with ``title`` and ``color``.
@@ -79,8 +78,7 @@ class ILabeling(Interface):
     """
 
     def __init__(context):
-        """Adapts any object with ``ILabelSupport``.
-        """
+        """Adapts any object with ``ILabelSupport``."""
 
     def update(label_ids):
         """Set the active labels for the current context by passing in a list

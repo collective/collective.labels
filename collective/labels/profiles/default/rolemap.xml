@@ -1,24 +1,30 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rolemap>
-    <permissions>
+  <permissions>
 
-        <permission name="collective.labels: Manage Labels Jar" acquire="False">
-            <role name="Manager" />
-            <role name="Editor" />
-            <role name="Owner" />
-        </permission>
+    <permission acquire="False"
+                name="collective.labels: Manage Labels Jar"
+    >
+      <role name="Manager" />
+      <role name="Editor" />
+      <role name="Owner" />
+    </permission>
 
-        <permission name="collective.labels: Change Labels" acquire="False">
-            <role name="Manager" />
-            <role name="Editor" />
-            <role name="Owner" />
-        </permission>
+    <permission acquire="False"
+                name="collective.labels: Change Labels"
+    >
+      <role name="Manager" />
+      <role name="Editor" />
+      <role name="Owner" />
+    </permission>
 
-        <permission name="collective.labels: Change Personal Labels" acquire="False">
-            <role name="Manager" />
-            <role name="Editor" />
-            <role name="Owner" />
-        </permission>
+    <permission acquire="False"
+                name="collective.labels: Change Personal Labels"
+    >
+      <role name="Manager" />
+      <role name="Editor" />
+      <role name="Owner" />
+    </permission>
 
-    </permissions>
+  </permissions>
 </rolemap>

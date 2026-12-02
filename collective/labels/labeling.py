@@ -9,12 +9,11 @@ from zope.annotation.interfaces import IAnnotations
 from zope.component import adapts
 from zope.interface import implementer
 
-
-ANNOTATION_KEY = 'collective.labels:labeling'
+ANNOTATION_KEY = "collective.labels:labeling"
 
 
 @implementer(ILabeling)
-class Labeling(object):
+class Labeling:
     adapts(ILabelSupport)
 
     def __init__(self, context):
@@ -29,17 +28,19 @@ class Labeling(object):
                 continue  # do we remove key ??
             label = self.jar.get(label_id)
             if label_id not in label_ids:
-                if not label['by_user']:
+                if not label["by_user"]:
                     self.storage.pop(label_id)
 
         # adds selected labels
         for label_id in label_ids:
             if label_id not in jar_keys:
                 raise LookupError(
-                    'Cannot activate label: '
-                    'the label "{0}" is not in the label jar. '
-                    'Following labels ids are available: {1}'.format(
-                        label_id, ', '.join(jar_keys)))
+                    "Cannot activate label: "
+                    'the label "{}" is not in the label jar. '
+                    "Following labels ids are available: {}".format(
+                        label_id, ", ".join(jar_keys)
+                    )
+                )
             if label_id not in self.storage:
                 self.storage[label_id] = PersistentList()
 
@@ -69,32 +70,34 @@ class Labeling(object):
         for label_id in self.storage:
             try:
                 label = self.jar.get(label_id)
-                if label['by_user']:
+                if label["by_user"]:
                     if self.user_id() in self.storage[label_id]:
                         labels.append(label)
                 else:
                     labels.append(label)
             except KeyError:
                 pass
-        return sorted(labels, key=lambda cls: make_sortable(cls['title']))
+        return sorted(labels, key=lambda cls: make_sortable(cls["title"]))
 
     def available_labels(self):
         # possible labels, marking active ones
         labels = [[], []]
         for label in self.jar.list():
-            if label['by_user']:
-                label['active'] = (label['label_id'] in self.storage and
-                                   self.user_id() in self.storage[label['label_id']])
+            if label["by_user"]:
+                label["active"] = (
+                    label["label_id"] in self.storage
+                    and self.user_id() in self.storage[label["label_id"]]
+                )
                 labels[0].append(label)
             else:
-                label['active'] = (label.get('label_id') in self.storage)
+                label["active"] = label.get("label_id") in self.storage
                 labels[1].append(label)
-        labels[0].sort(key=lambda cls: make_sortable(cls['title']))
-        labels[1].sort(key=lambda cls: make_sortable(cls['title']))
+        labels[0].sort(key=lambda cls: make_sortable(cls["title"]))
+        labels[1].sort(key=lambda cls: make_sortable(cls["title"]))
         return labels
 
     def user_id(default=None):
-        """ Return current userid """
+        """Return current userid"""
         cur_user = api.user.get_current()
         if not cur_user:
             return default
@@ -102,7 +105,7 @@ class Labeling(object):
 
     @property
     def storage(self):
-        if getattr(self, '_storage', None) is None:
+        if getattr(self, "_storage", None) is None:
             annotation = IAnnotations(self.context)
             if ANNOTATION_KEY not in annotation:
                 annotation[ANNOTATION_KEY] = PersistentMapping()

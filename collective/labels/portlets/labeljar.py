@@ -1,6 +1,6 @@
 from collective.labels.config import COLORS
-from collective.labels.interfaces import ILabelJarChild
 from collective.labels.interfaces import ILabelJar
+from collective.labels.interfaces import ILabelJarChild
 from collective.labels.interfaces import ILabelRoot
 from collective.labels.portlets.assignments import LabelJarAssignment
 from collective.labels.utils import title_by_user
@@ -17,11 +17,11 @@ class AddForm(NullAddForm):
 
 
 class Renderer(Renderer):
-    render = ViewPageTemplateFile('labeljar.pt')
+    render = ViewPageTemplateFile("labeljar.pt")
 
     @property
     def available(self):
-        if 'portal_factory' in self.context.absolute_url():
+        if "portal_factory" in self.context.absolute_url():
             return False
         if ILabelJarChild.providedBy(self.context):
             if not self.label_root_obj:
@@ -42,9 +42,10 @@ class Renderer(Renderer):
 
     @property
     def can_edit(self):
-        mtool = getToolByName(self.context, 'portal_membership')
+        mtool = getToolByName(self.context, "portal_membership")
         return mtool.checkPermission(
-            'collective.labels: Manage Labels Jar', self.context)
+            "collective.labels: Manage Labels Jar", self.context
+        )
 
     @property
     def label_root_obj(self):
