@@ -1,3 +1,6 @@
+.. image:: https://github.com/collective/collective.labels/actions/workflows/meta.yml/badge.svg?branch=plone6
+    :target: https://github.com/collective/collective.labels/actions/workflows/meta.yml
+
 collective.labels
 =================
 
@@ -46,7 +49,7 @@ Add the ``ILabelJar`` marker interface to any container class you want:
 
 .. code:: xml
 
-    <class class="Products.ATContentTypes.content.folder.ATFolder">
+    <class class="plone.app.contenttypes.content.Folder">
         <implements interface="collective.labels.interfaces.ILabelRoot" />
     </class>
 
@@ -59,7 +62,7 @@ set labels on:
 
 .. code:: xml
 
-    <class class="plone.app.blob.content.ATBlob">
+    <class class="plone.app.contenttypes.content.File">
         <implements interface="collective.labels.interfaces.ILabelSupport" />
     </class>
 
@@ -72,7 +75,7 @@ display the labels stored in a parents ``ILabelJar``
 
 .. code:: xml
 
-    <class class="Products.ATContentTypes.content.folder.ATFolder">
+    <class class="plone.app.contenttypes.content.Folder">
         <implements interface="collective.labels.interfaces.ILabelJarChild" />
     </class>
 
