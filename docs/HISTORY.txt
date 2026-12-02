@@ -19,6 +19,11 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Plone 6.2 cleanups from the migration scan: ``plone.base.interfaces.IBundleRegistry``,
+  ``plone.testing.zope`` in the tests, ``safe_text`` in the setup handler; the uninstall test
+  now checks the portlet removal and reinstall.
+  [laulaz]
+
 - Fix the colour chooser of the edit label modal: its boxes are injected after page load and
   the modal stops click propagation, so the colour could not be changed. Use a capture-phase
   listener.

@@ -1,3 +1,4 @@
+from plone.base.utils import safe_text
 from Products.CMFCore.utils import getToolByName
 
 import logging
@@ -11,9 +12,7 @@ def import_various(context):
     if action is None:
         return
 
-    if isinstance(action, bytes):
-        action = action.decode("utf-8")
-    action = action.strip()
+    action = safe_text(action).strip()
     site = context.getSite()
 
     if action == "install":
