@@ -2,7 +2,7 @@ import os
 from setuptools import setup, find_packages
 
 
-version = '3.0.0a2.dev0'
+version = '3.0.0.dev0'
 
 
 tests_require = [
@@ -21,8 +21,12 @@ setup(name='collective.labels',
 
       classifiers=[
         'Framework :: Plone',
-        'Framework :: Plone :: 6.1',
+        'Framework :: Plone :: 6.2',
+        'Framework :: Plone :: Addon',
         'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
         'Intended Audience :: Developers',
         'Topic :: Software Development :: Libraries :: Python Modules',
         ],
@@ -33,13 +37,14 @@ setup(name='collective.labels',
 
       license='GPL2',
       packages=find_packages(exclude=['ez_setup']),
-      namespace_packages=['collective', ],
       include_package_data=True,
       zip_safe=False,
+      python_requires='>=3.11',
 
       install_requires=[
         'Acquisition',
         'Plone',
+        'Products.CMFPlone',
         'Products.CMFCore',
         'Products.GenericSetup',
         'plone.api',
