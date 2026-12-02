@@ -4,7 +4,6 @@ from plone.app.testing import TEST_USER_PASSWORD
 from plone.testing import zope
 from webtest.app import AppError
 from zExceptions import HTTPException
-from ZODB.POSException import ConnectionStateError
 
 import base64
 import lxml.html
@@ -172,14 +171,28 @@ class FormCollection:
 
 class _ExpectHTTPError:
 
-    def __init__(self, codes):
+    def __init__(self, codes, browser, insufficient_privileges=False):
         self._codes = codes
+        self._browser = browser
+        # Plone answers a denied request of an authenticated user with a
+        # redirect to the "insufficient-privileges" page instead of a 401/403.
+        self._insufficient_privileges = insufficient_privileges
 
     def __enter__(self):
+        # Let Zope turn the exception into an HTTP error response. With
+        # handleErrors=False the exception propagates out of the publisher and
+        # the request cleanup then fails on a closed ZODB connection
+        # (ConnectionStateError).
+        self._browser.handleErrors = True
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb):
+        self._browser.handleErrors = False
         if exc_type is None:
+            if self._insufficient_privileges and self._browser.url.rstrip("/").endswith(
+                "insufficient-privileges"
+            ):
+                return False
             raise AssertionError(
                 f"Expected HTTP error {self._codes} but no exception was raised"
             )
@@ -197,8 +210,6 @@ class _ExpectHTTPError:
             raise AssertionError(
                 f"Expected HTTP error {self._codes}, got {code}: {exc_val}"
             )
-        if issubclass(exc_type, ConnectionStateError):
-            return True
         if issubclass(exc_type, HTTPException):
             code = getattr(exc_val, "status", None)
             if code is not None and int(code) in self._codes:
@@ -324,11 +335,13 @@ class Browser:
         return None
 
     def expect_unauthorized(self):
-        return _ExpectHTTPError([401, 403])
+        return _ExpectHTTPError(
+            [401, 403], self._zope_browser, insufficient_privileges=True
+        )
 
     def expect_http_error(self, reason=None):
         codes = list(range(400, 600))
-        return _ExpectHTTPError(codes)
+        return _ExpectHTTPError(codes, self._zope_browser)
 
 
 class _ControlProxy:

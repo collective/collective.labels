@@ -8,7 +8,6 @@ version = "3.0.0.dev0"
 
 tests_require = [
     "Plone",
-    "ZODB",
     "Zope",
     "lxml",
     "plone.app.testing",

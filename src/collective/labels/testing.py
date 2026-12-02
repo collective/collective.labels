@@ -7,11 +7,6 @@ from plone.testing.zca import pushGlobalRegistry
 from zope.configuration import xmlconfig
 
 import collective.labels.tests.builders  # noqa: registers builders at import time
-import logging
-import sys
-
-handler = logging.StreamHandler(stream=sys.stderr)
-logging.root.addHandler(handler)
 
 
 class AdaptersZCMLLayer:
