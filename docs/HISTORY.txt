@@ -19,6 +19,12 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Tests: expected-error requests now use Zope error handling (``insufficient-privileges``
+  redirect) instead of letting the exception escape, which logged a ``ConnectionStateError``
+  ("Shouldn't load state ... when the connection is closed"); dropped the root log handler
+  of the test layer.
+  [laulaz]
+
 - Moved the package to a ``src/`` layout and added the scripts-buildout configuration
   (``Makefile``, ``base.cfg``, ``checkouts.cfg``, ``test-6.2.cfg``, ``requirements-6.2.txt``).
   [laulaz]
