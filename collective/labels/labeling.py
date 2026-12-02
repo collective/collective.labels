@@ -42,7 +42,7 @@ class Labeling:
                     )
                 )
             if label_id not in self.storage:
-                self.storage[label_id] = PersistentList()
+                self.writable_storage[label_id] = PersistentList()
 
     def pers_update(self, label_ids, activate):
         user_id = self.user_id()
@@ -51,7 +51,7 @@ class Labeling:
         if activate:
             for label_id in label_ids:
                 if label_id not in self.storage:
-                    self.storage[label_id] = PersistentList()
+                    self.writable_storage[label_id] = PersistentList()
                 if user_id not in self.storage[label_id]:
                     self.storage[label_id].append(user_id)
         else:
@@ -105,6 +105,19 @@ class Labeling:
 
     @property
     def storage(self):
+        """Read access: never writes (GET requests must not modify the ZODB,
+        plone.protect would redirect to @@confirm-action)."""
+        if getattr(self, "_storage", None) is not None:
+            return self._storage
+        annotation = IAnnotations(self.context)
+        if ANNOTATION_KEY in annotation:
+            self._storage = annotation[ANNOTATION_KEY]
+            return self._storage
+        return PersistentMapping()
+
+    @property
+    def writable_storage(self):
+        """Write access: creates the annotation storage when missing."""
         if getattr(self, "_storage", None) is None:
             annotation = IAnnotations(self.context)
             if ANNOTATION_KEY not in annotation:
