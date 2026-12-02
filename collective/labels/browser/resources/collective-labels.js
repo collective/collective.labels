@@ -10,12 +10,20 @@ $(document).ready(function(){
     $('#labeling-viewlet form').hide();
   });
 
-  $('.colorBox').click(function() {
-    // reset all selected
-    $(this).closest('form').find('.colorBox').removeClass('selected');
-    $(this).toggleClass('selected');
-    $(this).closest('form').find('input[name=color]').val($(this).data("color"));
-  });
+  // Capture phase on the document: the edit label form is injected in a
+  // modal after page load and the modal stops the click propagation, so
+  // neither a direct nor a delegated (bubbling) handler would run.
+  document.addEventListener('click', function(e) {
+    var box = e.target.closest ? e.target.closest('.colorBox') : null;
+    if (!box) {
+      return;
+    }
+    var $box = $(box);
+    var $form = $box.closest('form');
+    $form.find('.colorBox').removeClass('selected');
+    $box.addClass('selected');
+    $form.find('input[name=color]').val($box.data('color'));
+  }, true);
 
   $('.labelItem.globLabel').click(function() {
     $(this).toggleClass('selected');

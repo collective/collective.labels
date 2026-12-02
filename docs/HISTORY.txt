@@ -19,6 +19,11 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Fix the colour chooser of the edit label modal: its boxes are injected after page load and
+  the modal stops click propagation, so the colour could not be changed. Use a capture-phase
+  listener.
+  [laulaz]
+
 - Fix the install/uninstall import step on Python 3: ``readDataFile`` returns bytes, so the
   ``labels`` catalog index was never added nor removed. The test layer no longer hides this.
   [laulaz]
