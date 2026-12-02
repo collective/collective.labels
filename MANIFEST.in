@@ -1,5 +1,5 @@
-recursive-include collective *
+include *.cfg *.rst *.in Makefile requirements-*.txt
+recursive-include src *
 recursive-include docs *
-include *.rst
 global-exclude *.pyc
 global-exclude ._*

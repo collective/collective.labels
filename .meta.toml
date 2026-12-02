@@ -13,11 +13,34 @@ extra_lines = """
 CACHEDIR.TAG
 htmlcov/
 *.log
+bin/
+parts/
+eggs/
+develop-eggs/
+downloads/
+include/
+lib/
+local/
+share/
+var/
+src/*
+!src/collective
+.installed.cfg
+.mr.developer.cfg
+pyvenv.cfg
+buildout.cfg
+checkversion*.html
+.plone.versioncheck.tracked.json
 """
 
 [tox]
 test_matrix = {"6.2" = ["3.13", "3.12", "3.11"]}
 
 [pyproject]
+check_manifest_ignores = """
+    ".installed.cfg",
+    ".mr.developer.cfg",
+    "pyvenv.cfg",
+"""
 dependencies_ignores = "['collective.lawgiver']"
 dependencies_mappings = ["'Plone' = ['plone.app.testing']"]

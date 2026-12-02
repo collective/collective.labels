@@ -17,6 +17,7 @@ tests_require = [
     "plone.registry",
     "plone.testing",
     "transaction",
+    "WebTest",
     "zope.configuration",
 ]
 
@@ -45,7 +46,8 @@ setup(
     author_email="mailto:info@4teamwork.ch",
     url="https://github.com/collective/collective.labels",
     license="GPL2",
-    packages=find_namespace_packages(include=["collective", "collective.*"]),
+    package_dir={"": "src"},
+    packages=find_namespace_packages("src", include=["collective", "collective.*"]),
     include_package_data=True,
     zip_safe=False,
     python_requires=">=3.11",

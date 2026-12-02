@@ -54,6 +54,24 @@ local.cfg
 CACHEDIR.TAG
 htmlcov/
 *.log
+bin/
+parts/
+eggs/
+develop-eggs/
+downloads/
+include/
+lib/
+local/
+share/
+var/
+src/*
+!src/collective
+.installed.cfg
+.mr.developer.cfg
+pyvenv.cfg
+buildout.cfg
+checkversion*.html
+.plone.versioncheck.tracked.json
 
 ##
 # Add extra configuration options in .meta.toml:
