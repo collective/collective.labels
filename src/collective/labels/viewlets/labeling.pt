@@ -1,14 +1,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:i18n="http://xml.zope.org/namespaces/i18n"
-      xmlns:metal="http://xml.zope.org/namespaces/metal"
       xmlns:tal="http://xml.zope.org/namespaces/tal"
-      lang="en"
-      xml:lang="en"
-      tal:omit-tag="python: True"
+      tal:omit-tag=""
       i18n:domain="collective.labels"
 >
 
-  <div class="clearfix"
+  <!-- Plone 6 viewlet markup. Kept for collective.labels:
+       #labeling-viewlet, .activeLabels / .labelItem / .labelColor (CSS),
+       #active_url data-obj_url and the .pers-edit-* data-label_id / data-o_color /
+       data-active attributes (personal labels AJAX), #toggle-label-form and
+       .closeForm (JS), the _authenticator token (CSRF) and .pat-select2. -->
+  <div class="viewlet labeling-viewlet clearfix"
        id="labeling-viewlet"
        tal:define="
          can_edit view/can_edit;
@@ -20,7 +22,7 @@
                   labels view/available_labels;
                 ">
 
-      <ul class="activeLabels"
+      <ul class="activeLabels list-unstyled"
           id="active_url"
           tal:attributes="
             data-obj_url view/context/absolute_url;
@@ -58,13 +60,12 @@
              title="edit labels"
              i18n:attributes="title edit_labels"
              i18n:translate="edit_labels"
-          >
-          edit labels
-          </a>
+          >edit labels</a>
         </li>
       </ul>
 
-      <form method="post"
+      <form class="labelingForm"
+            method="post"
             tal:condition="python:can_edit and labels[1]"
             tal:attributes="
               action string:${here/absolute_url}/labeling/update;
@@ -87,26 +88,26 @@
           <tal:options repeat="label python:labels[1]">
             <option tal:content="label/title"
                     tal:attributes="
-                      name label/label_id;
                       value label/label_id;
                       selected label/active;
                     "
             ></option>
           </tal:options>
-          <!-- class string:labelcolor-${label/color}; -->
         </select>
-        <input class="context"
-               name="form.submit"
-               type="submit"
-               value="Update"
-               i18n:attributes="value button_labeling_update"
-        />
-        <input class="closeForm standalone"
-               type="button"
-               value="Cancel"
-               i18n:attributes="value label_cancel"
-               i18n:domain="plone"
-        />
+        <div class="mt-1">
+          <input class="btn btn-primary btn-sm"
+                 name="form.submit"
+                 type="submit"
+                 value="Update"
+                 i18n:attributes="value button_labeling_update"
+          />
+          <input class="btn btn-secondary btn-sm closeForm"
+                 type="button"
+                 value="Cancel"
+                 i18n:attributes="value label_cancel"
+                 i18n:domain="plone"
+          />
+        </div>
       </form>
 
     </tal:define>

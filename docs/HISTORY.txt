@@ -19,6 +19,13 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Plone 6 markup for the templates: the jar portlet is a ``card`` portlet, the viewlet has the
+  ``viewlet`` classes, forms use Bootstrap ``form-control`` / ``form-check`` / ``btn``. The
+  create and edit forms no longer share the ``by_user_id`` id (the edit modal toggled the
+  portlet checkbox). The classes, data attributes, CSRF tokens and patterns the add-on
+  needs are kept.
+  [laulaz]
+
 - Fix ``ILabelSupport`` objects outside any ``ILabelRoot``: the catalog indexer raised
   ``LookupError`` (the object could not be saved) and the labeling viewlet rendered
   "error while rendering". They are now indexed without labels and show no viewlet.

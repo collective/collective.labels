@@ -1,14 +1,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:i18n="http://xml.zope.org/namespaces/i18n"
-      xmlns:metal="http://xml.zope.org/namespaces/metal"
       xmlns:tal="http://xml.zope.org/namespaces/tal"
-      lang="en"
-      xml:lang="en"
-      tal:omit-tag="python: True"
+      tal:omit-tag=""
       i18n:domain="collective.labels"
 >
 
-
+  <!-- Loaded in a pat-plone-modal (content: .editLabel). Kept for
+       collective.labels: the _authenticator token (CSRF), the colour box of the
+       current colour marked "selected" on the server (the Plone 4 inline script
+       that did it is gone), .colorBox / data-color and the hidden "color" input
+       (colour chooser JS), the form.submit / form.delete buttons. The buttons are
+       not in a .formControls block on purpose: the modal would move them to its
+       footer and submit the form through AJAX. -->
   <div class="editLabel"
        tal:define="
          label view/get_label;
@@ -22,7 +25,7 @@
     </h2>
 
     <form class="editLabelForm"
-          method="POST"
+          method="post"
           tal:attributes="
             action string:${here/absolute_url}/labels-jar/update;
           "
@@ -36,40 +39,47 @@
                value auth/token;
              "
       />
-      <label id="label-title"
-             i18n:translate="label_label_title"
-      >
-        Label Title
-      </label>
-      <input name="title"
-             type="text"
-             tal:attributes="
-               value label/title;
-             "
-      />
-      <input id="by_user_id"
-             name="by_user"
-             type="checkbox"
-             tal:attributes="
-               checked python:label.get('by_user', '') or None;
-             "
-      />
-      <label for="by_user_id"
-             i18n:translate="by_user_checkbox"
-      >Registered by user</label>
+      <div class="mb-3">
+        <label class="form-label"
+               id="label-title"
+               for="edit-label-title"
+               i18n:translate="label_label_title"
+        >Label Title</label>
+        <input class="form-control"
+               id="edit-label-title"
+               name="title"
+               type="text"
+               tal:attributes="
+                 value label/title;
+               "
+        />
+      </div>
+      <div class="form-check mb-3">
+        <input class="form-check-input"
+               id="edit-label-by-user"
+               name="by_user"
+               type="checkbox"
+               tal:attributes="
+                 checked python:label.get('by_user', '') or None;
+               "
+        />
+        <label class="form-check-label"
+               for="edit-label-by-user"
+               i18n:translate="by_user_checkbox"
+        >Registered by user</label>
+      </div>
 
       <div class="colorChooser clearfix">
         <tal:colors repeat="color view/colors">
-          <div class="colorSet clearfix">
+          <div class="colorSet">
             <div tal:attributes="
                    class python: 'colorBox selected' if color['normal'] == label.get('color') else 'colorBox';
                    data-color color/normal;
+                   title color/normal;
                  ">
               <div tal:attributes="
                      class string:labelColor labelcolor-${color/normal};
-                   ">
-                &nbsp;
-              </div>
+                   ">&nbsp;</div>
             </div>
           </div>
         </tal:colors>
@@ -80,25 +90,27 @@
                value label/color;
              "
       />
-
       <input name="label_id"
              type="hidden"
              tal:attributes="
                value label/label_id;
              "
       />
-      <input class="standalone"
-             name="form.submit"
-             type="submit"
-             value="Update"
-             i18n:attributes="value button_update_label"
-      />
-      <input class="destructive"
-             name="form.delete"
-             type="submit"
-             value="Delete label"
-             i18n:attributes="value button_delete_label"
-      />
+
+      <div class="mt-3">
+        <input class="btn btn-primary"
+               name="form.submit"
+               type="submit"
+               value="Update"
+               i18n:attributes="value button_update_label"
+        />
+        <input class="btn btn-danger"
+               name="form.delete"
+               type="submit"
+               value="Delete label"
+               i18n:attributes="value button_delete_label"
+        />
+      </div>
     </form>
 
   </div>
