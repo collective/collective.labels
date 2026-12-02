@@ -25,7 +25,7 @@ class LabelJar:
 
     def add(self, title, color, by_user):
         label_id = self._make_id(title)
-        self.storage[label_id] = PersistentMapping(
+        self.writable_storage[label_id] = PersistentMapping(
             dict(label_id=label_id, title=title, color=color, by_user=by_user)
         )
         return label_id
@@ -49,6 +49,19 @@ class LabelJar:
 
     @property
     def storage(self):
+        """Read access: never writes (GET requests must not modify the ZODB,
+        plone.protect would redirect to @@confirm-action)."""
+        if getattr(self, "_storage", None) is not None:
+            return self._storage
+        annotation = IAnnotations(self.context)
+        if ANNOTATION_KEY in annotation:
+            self._storage = annotation[ANNOTATION_KEY]
+            return self._storage
+        return PersistentMapping()
+
+    @property
+    def writable_storage(self):
+        """Write access: creates the annotation storage when missing."""
         if getattr(self, "_storage", None) is None:
             annotation = IAnnotations(self.context)
             if ANNOTATION_KEY not in annotation:

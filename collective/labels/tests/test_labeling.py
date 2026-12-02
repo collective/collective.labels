@@ -207,3 +207,24 @@ class TestLabeling(MockTestCase):
             ],
             list(labeling.active_labels()),
         )
+
+    def test_reading_does_not_write_annotations(self):
+        """GET requests must not modify the ZODB (plone.protect would redirect
+        to @@confirm-action)."""
+        from zope.annotation.interfaces import IAnnotations
+
+        labeling = ILabeling(self.document)
+        labeling.available_labels()
+        labeling.active_labels()
+        self.jar.list()
+        self.assertEqual([], list(IAnnotations(self.document).keys()))
+        self.assertEqual([], list(IAnnotations(self.root).keys()))
+
+    def test_writing_creates_annotations(self):
+        from zope.annotation.interfaces import IAnnotations
+
+        label_id = self.jar.add("Foo", "red", False)
+        ILabeling(self.document).update([label_id])
+        self.assertIn("collective.labels:jar", IAnnotations(self.root))
+        self.assertIn("collective.labels:labeling", IAnnotations(self.document))
+        self.assertEqual([label_id], list(ILabeling(self.document).storage.keys()))
