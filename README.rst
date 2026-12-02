@@ -1,4 +1,4 @@
-.. image:: https://github.com/collective/collective.labels/actions/workflows/meta.yml/badge.svg?branch=plone6
+.. image:: https://github.com/collective/collective.labels/actions/workflows/meta.yml/badge.svg?branch=master
     :target: https://github.com/collective/collective.labels/actions/workflows/meta.yml
 
 collective.labels

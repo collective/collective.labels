@@ -11,18 +11,23 @@ class LabelingViewlet(ViewletBase):
     index = ViewPageTemplateFile("labeling.pt")
 
     def __init__(self, context, request, view, manager=None):
-        super().__init__(context, request, view, manager=None)
+        super().__init__(context, request, view, manager)
         self.mtool = getToolByName(self.context, "portal_membership")
 
     @property
     def available(self):
-        if not self.available_labels:
+        if not ILabelSupport.providedBy(self.context):
+            return False
+        try:
+            available_labels = self.available_labels
+        except LookupError:
+            # ILabelSupport object outside any ILabelRoot: no label jar.
+            return False
+        if not available_labels:
             return False
         if "portal_factory" in self.context.absolute_url():
             return False
-        if not ILabelSupport.providedBy(self.context):
-            return False
-        if not self.available_labels[0] and not self.available_labels[1]:
+        if not available_labels[0] and not available_labels[1]:
             return False
         return True
 

@@ -1,12 +1,17 @@
+from collective.labels.interfaces import ILabelSupport
 from collective.labels.testing import LABELS_FUNCTIONAL_TESTING
 from collective.labels.tests.browser import browsing
 from collective.labels.tests.builders import Builder
 from collective.labels.tests.builders import create
+from plone import api
 from plone.app.testing import login
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
 from unittest import TestCase
+from zope.interface import alsoProvides
+
+import transaction
 
 
 class TestLabelingViewlet(TestCase):
@@ -49,3 +54,15 @@ class TestLabelingViewlet(TestCase):
         browser.login(reader).open(self.document)
         self.assertFalse(browser.css("#labeling-viewlet #toggle-label-form"))
         self.assertFalse(browser.css("#labeling-viewlet .labelItem.pers-edit-1"))
+
+    @browsing
+    def test_no_labeling_viewlet_outside_a_label_root(self, browser):
+        # an ILabelSupport object with no ILabelRoot parent has no label jar:
+        # the page renders, without the viewlet
+        page = api.content.create(self.portal, "Document", id="loose", title="Loose")
+        alsoProvides(page, ILabelSupport)
+        transaction.commit()
+        browser.login().open(page)
+        self.assertFalse(browser.css("#labeling-viewlet"))
+        # plone.app.viewletmanager catches viewlet errors and renders this text
+        self.assertNotIn("error while rendering", browser.contents)

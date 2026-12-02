@@ -295,6 +295,13 @@ class Browser:
         self._parse_response()
         return self
 
+    @property
+    def contents(self):
+        contents = self._zope_browser.contents
+        if isinstance(contents, bytes):
+            contents = contents.decode("utf-8", errors="replace")
+        return contents
+
     def _parse_response(self):
         contents = self._zope_browser.contents
         if isinstance(contents, bytes):

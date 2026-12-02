@@ -19,9 +19,11 @@ class TestLabeling(MockTestCase):
 
     def setUp(self):
         super().setUp()
-        Labeling.user_id = (
-            lambda x: TEST_USER_ID
-        )  # needed to avoid plone.api.portal.get error
+        # needed to avoid plone.api.portal.get error; restored after the test
+        # so that the real user_id is used by the other test modules
+        original_user_id = Labeling.user_id
+        Labeling.user_id = lambda self, default=None: TEST_USER_ID
+        self.addCleanup(setattr, Labeling, "user_id", original_user_id)
         self.root = self.providing_stub([ILabelRoot, IAttributeAnnotatable])
         self.document = self.providing_stub([ILabelSupport, IAttributeAnnotatable])
         self.set_parent(self.document, self.root)

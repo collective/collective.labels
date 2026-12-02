@@ -96,7 +96,7 @@ class Labeling:
         labels[1].sort(key=lambda cls: make_sortable(cls["title"]))
         return labels
 
-    def user_id(default=None):
+    def user_id(self, default=None):
         """Return current userid"""
         cur_user = api.user.get_current()
         if not cur_user:

@@ -19,6 +19,16 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Fix ``ILabelSupport`` objects outside any ``ILabelRoot``: the catalog indexer raised
+  ``LookupError`` (the object could not be saved) and the labeling viewlet rendered
+  "error while rendering". They are now indexed without labels and show no viewlet.
+  [laulaz]
+
+- Fix ``Labeling.user_id`` signature (``self`` was missing), pass the viewlet manager to
+  ``ViewletBase``, replace ``eval`` in ``pers_update``. Tests no longer leak a patched
+  ``Labeling.user_id`` into the other test modules.
+  [laulaz]
+
 - Tests: expected-error requests now use Zope error handling (``insufficient-privileges``
   redirect) instead of letting the exception escape, which logged a ``ConnectionStateError``
   ("Shouldn't load state ... when the connection is closed"); dropped the root log handler

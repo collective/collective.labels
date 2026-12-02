@@ -21,7 +21,8 @@ class Labeling(BrowserView):
         activate = self.request.form.get("active")
         if not label_id or activate not in ["True", "False"]:
             return self._redirect()
-        activate = not eval(activate)
+        # "active" is the current state of the label: toggle it
+        activate = activate == "False"
         ret = labeling.pers_update([label_id], activate)
         self.context.reindexObject(idxs=["labels"])
         self.request.response.setHeader("content-type", "application/json")

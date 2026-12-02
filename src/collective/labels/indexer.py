@@ -5,7 +5,11 @@ from plone.indexer.decorator import indexer
 
 @indexer(ILabelSupport)
 def labels(obj):
-    labeling = ILabeling(obj)
+    try:
+        labeling = ILabeling(obj)
+    except LookupError:
+        # ILabelSupport object outside any ILabelRoot: no label jar, no labels.
+        return ["_"]
     labels = []
     for label_id in labeling.storage:
         try:
