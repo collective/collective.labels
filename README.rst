@@ -42,6 +42,18 @@ Installation
 - Install the generic setup profile of ``collective.labels``.
 
 
+Development
+-----------
+
+The buildout follows the layout of https://github.com/IMIO/scripts-buildout (Plone 6.2 only)::
+
+    make setup plone=6.2 python=3.13
+    make buildout
+    make test
+
+``tox`` (plone.meta) is also configured: ``tox -e py313-plone62``.
+
+
 Usage / Integration
 -------------------
 

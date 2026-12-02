@@ -108,6 +108,9 @@ ignore = [
     "dependabot.yml",
     "mx.ini",
     "tox.ini",
+    ".installed.cfg",
+    ".mr.developer.cfg",
+    "pyvenv.cfg",
 
 ]
 

@@ -19,6 +19,10 @@ Changelog
 - Switched to PEP 420 native namespace packages.
   [laulaz]
 
+- Moved the package to a ``src/`` layout and added the scripts-buildout configuration
+  (``Makefile``, ``base.cfg``, ``checkouts.cfg``, ``test-6.2.cfg``, ``requirements-6.2.txt``).
+  [laulaz]
+
 - Plone 6.2 cleanups from the migration scan: ``plone.base.interfaces.IBundleRegistry``,
   ``plone.testing.zope`` in the tests, ``safe_text`` in the setup handler; the uninstall test
   now checks the portlet removal and reinstall.

@@ -2,6 +2,9 @@ from functools import wraps
 from plone.app.testing import TEST_USER_NAME
 from plone.app.testing import TEST_USER_PASSWORD
 from plone.testing import zope
+from webtest.app import AppError
+from zExceptions import HTTPException
+from ZODB.POSException import ConnectionStateError
 
 import base64
 import lxml.html
@@ -186,38 +189,23 @@ class _ExpectHTTPError:
             raise AssertionError(
                 f"Expected HTTP error {self._codes}, got {exc_val.code}"
             )
-        try:
-            from webtest.app import AppError
-
-            if issubclass(exc_type, AppError):
-                match = re.search(r"\b(\d{3})\b", str(exc_val))
-                code = int(match.group(1)) if match else 0
-                if code in self._codes:
-                    return True
-                raise AssertionError(
-                    f"Expected HTTP error {self._codes}, got {code}: {exc_val}"
-                )
-        except ImportError:
-            pass
-        try:
-            from ZODB.POSException import ConnectionStateError
-
-            if issubclass(exc_type, ConnectionStateError):
+        if issubclass(exc_type, AppError):
+            match = re.search(r"\b(\d{3})\b", str(exc_val))
+            code = int(match.group(1)) if match else 0
+            if code in self._codes:
                 return True
-        except ImportError:
-            pass
-        try:
-            from zExceptions import HTTPException
-
-            if issubclass(exc_type, HTTPException):
-                code = getattr(exc_val, "status", None)
-                if code is not None and int(code) in self._codes:
-                    return True
-                raise AssertionError(
-                    f"Expected HTTP error {self._codes}, got {code}: {exc_val}"
-                )
-        except ImportError:
-            pass
+            raise AssertionError(
+                f"Expected HTTP error {self._codes}, got {code}: {exc_val}"
+            )
+        if issubclass(exc_type, ConnectionStateError):
+            return True
+        if issubclass(exc_type, HTTPException):
+            code = getattr(exc_val, "status", None)
+            if code is not None and int(code) in self._codes:
+                return True
+            raise AssertionError(
+                f"Expected HTTP error {self._codes}, got {code}: {exc_val}"
+            )
         return False
 
 
