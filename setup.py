@@ -14,6 +14,7 @@ tests_require = [
     "plone.app.testing",
     "plone.keyring",
     "plone.protect",
+    "plone.registry",
     "plone.testing",
     "transaction",
     "zope.configuration",

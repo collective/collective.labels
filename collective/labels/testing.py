@@ -52,9 +52,6 @@ class LabelsLayer(PloneSandboxLayer):
 
     def setUpPloneSite(self, portal):
         applyProfile(portal, "collective.labels:default")
-        from collective.labels.setuphandler import add_catalog_indexes
-
-        add_catalog_indexes(portal)
 
 
 LABELS_FIXTURE = LabelsLayer()
