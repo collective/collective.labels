@@ -58,6 +58,7 @@ setup(
         "persistent",
         "plone.app.layout",
         "plone.app.portlets",
+        "plone.base",
         "plone.i18n",
         "plone.indexer",
         "plone.portlets",

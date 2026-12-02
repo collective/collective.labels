@@ -1,7 +1,7 @@
 from functools import wraps
 from plone.app.testing import TEST_USER_NAME
 from plone.app.testing import TEST_USER_PASSWORD
-from plone.testing import z2
+from plone.testing import zope
 
 import base64
 import lxml.html
@@ -224,7 +224,7 @@ class _ExpectHTTPError:
 class Browser:
 
     def __init__(self, app):
-        self._zope_browser = z2.Browser(app)
+        self._zope_browser = zope.Browser(app)
         self._zope_browser.handleErrors = False
         self._tree = None
         self._auth_username = None
